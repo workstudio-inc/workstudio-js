@@ -4,7 +4,7 @@
 file starts with 0.15.0. The full audit (routes, DTOs, history of each break) is in
 `RELEASE-NOTES-sdk-contract-fixes.md`.
 
-## 0.16.3 - unreleased
+## 0.16.3 - 2026-12-14
 
 ### Added
 - `chat.start({ newConversation: true })` starts a new conversation for the same `contextRef` (or project) instead of picking up the current one; the earlier ones are kept and `chat.list({ contextRef })` still lists them. Unset, the request is unchanged.
