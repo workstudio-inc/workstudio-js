@@ -67,6 +67,11 @@ export interface StartOptions {
   contextRef?: string;
   /** Pick up this earlier conversation instead. */
   resume?: string;
+  /**
+   * Start a new conversation for this `contextRef` (or project) instead of picking up the current one. The earlier
+   * conversations are kept, and `list({ contextRef })` still lists them: one context, several conversations.
+   */
+  newConversation?: boolean;
 }
 
 export interface SendOptions {
@@ -642,6 +647,8 @@ export class Chat {
         projectId: options.projectId,
         contextRef,
         resumeFromSessionId: options.resume,
+        // ai-runtime ConversationIntent.FORCE_NEW, read from initialContext: the one field every hop forwards untouched.
+        ...(options.newConversation === true ? { initialContext: { forceNewConversation: true } } : {}),
       });
     } catch (e) {
       if (e instanceof SignInRequired) throw e;
